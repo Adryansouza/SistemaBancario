@@ -1,8 +1,13 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class PessoaFisica extends Cliente{
 
+
+
     Scanner scanner = new Scanner(System.in);
+    List<String> ClientesPf = new ArrayList<>();
 
     private String cpf;
     private String age;
@@ -34,13 +39,10 @@ public class PessoaFisica extends Cliente{
         return address;
     }
 
-    public void CadastroPF(){
+    public void CadastroPF() {
 
         System.out.println("Digite seu nome: ");
         setName(scanner.nextLine());
-
-        System.out.println("Digite seu cpf: ");
-        setCpf(scanner.nextLine());
 
         System.out.println("Digite sua data de nascimento: ");
         setAge(scanner.nextLine());
@@ -51,3 +53,5 @@ public class PessoaFisica extends Cliente{
 
 
 }
+
+

@@ -1,3 +1,6 @@
+import java.lang.reflect.GenericArrayType;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class PessoaJuridica extends Cliente {
@@ -6,6 +9,8 @@ public class PessoaJuridica extends Cliente {
 
     private String cnpj;
     private String razaoSocial;
+
+
 
     public String getCnpj() {
         return cnpj;
@@ -25,17 +30,22 @@ public class PessoaJuridica extends Cliente {
 
     public void CadastroPj() {
 
+        PessoaJuridica ClientePj = new PessoaJuridica();
+
         System.out.print("Nome: ");
-        setName(scanner.nextLine());
+        ClientePj.setName(scanner.nextLine());
+
 
         System.out.print("Telefone: ");
-        setPhone(scanner.nextLine());
+        ClientePj.setPhone(scanner.nextLine());
 
         System.out.print("CNPJ: ");
-        setCnpj(scanner.nextLine());
+        ClientePj.setCnpj(scanner.nextLine());
 
         System.out.print("Razão Social: ");
-        setRazaoSocial(scanner.nextLine());
+        ClientePj.setRazaoSocial(scanner.nextLine());
+
+
 
         System.out.println("PJ cadastrada com sucesso!");
 

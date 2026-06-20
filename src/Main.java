@@ -20,6 +20,10 @@ public class Main {
 
         cadastro.Cadastro();
 
+        while (cadastro.getClienteCadastrado() == null) {
+            cadastro.Cadastro();
+        }
+
 
         while (true) {
             System.out.println("Menu:");
@@ -27,7 +31,8 @@ public class Main {
             System.out.println("1 - Consultar Saldo");
             System.out.println("2 - Depositar");
             System.out.println("3 - Sacar");
-            System.out.println("4 - Sair");
+            System.out.println("4 - Mostrar meu dados");
+            System.out.println("5 - Sair");
             System.out.print("Escolha uma opção: ");
 
             int OpcaoUsuario = scanner.nextInt();
@@ -40,7 +45,7 @@ public class Main {
             switch (OpcaoUsuario){
 
                 case 1:
-                    conta.ConsultarSaldo(conta.getSaldo());
+                    conta.consultarSaldo();
                 break;
 
                 case 2:
@@ -52,7 +57,10 @@ public class Main {
                 break;
 
                 case 4:
+                    cadastro.mostrarDadosCliente();
+                    break;
 
+                case 5:
                 return;
 
 
