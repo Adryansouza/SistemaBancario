@@ -6,8 +6,8 @@ public class CadastroBanco {
 
     Scanner scanner = new Scanner(System.in);
     private Cliente clienteCadastrado;
-    List<PessoaJuridica> ClientesPj = new ArrayList<>();
-    List<PessoaFisica> ClientesPf = new ArrayList<>();
+    Banco banco = new Banco();
+    
 
 
     public Cliente getClienteCadastrado() {
@@ -32,7 +32,11 @@ public class CadastroBanco {
 
                     clienteCadastrado = pf;
 
-                    ClientesPf.add(pf);
+                    OperacoesBanco conta = new OperacoesBanco();
+
+                    
+
+        
 
                     System.out.println("Pessoa física cadastrada com sucesso!");
 

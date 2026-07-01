@@ -7,7 +7,7 @@ public class PessoaFisica extends Cliente{
 
 
     Scanner scanner = new Scanner(System.in);
-    List<String> ClientesPf = new ArrayList<>();
+    
 
     private String cpf;
     private String age;
