@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class PessoaJuridica extends Cliente {
@@ -7,8 +6,6 @@ public class PessoaJuridica extends Cliente {
 
     private String cnpj;
     private String razaoSocial;
-
-
 
     public String getCnpj() {
         return cnpj;
@@ -27,25 +24,16 @@ public class PessoaJuridica extends Cliente {
     }
 
     public void CadastroPj() {
-
-        PessoaJuridica ClientePj = new PessoaJuridica();
-
         System.out.print("Nome: ");
-        ClientePj.setName(scanner.nextLine());
-
+        setName(scanner.nextLine());
 
         System.out.print("Telefone: ");
-        ClientePj.setPhone(scanner.nextLine());
+        setPhone(scanner.nextLine());
 
         System.out.print("CNPJ: ");
-        ClientePj.setCnpj(scanner.nextLine());
+        setCnpj(scanner.nextLine().replaceAll("[^0-9]", ""));
 
-        System.out.print("Razão Social: ");
-        ClientePj.setRazaoSocial(scanner.nextLine());
-
-
-
-        System.out.println("PJ cadastrada com sucesso!");
-
+        System.out.print("Razao Social: ");
+        setRazaoSocial(scanner.nextLine());
     }
 }

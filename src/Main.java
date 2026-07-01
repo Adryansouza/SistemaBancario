@@ -1,101 +1,112 @@
 import java.util.Scanner;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
-        OperacoesBanco conta = new OperacoesBanco();
-        PessoaFisica pf = new PessoaFisica();
-        PessoaJuridica pj = new PessoaJuridica();
         CadastroBanco cadastro = new CadastroBanco();
         Banco banco = new Banco();
+        OperacoesBanco conta = new OperacoesBanco();
 
         while (true) {
 
             System.out.println("-------------------------------------------------------");
-            System.out.println("Banco Horizonte - A sua confiança, nosso compromisso!");
+            System.out.println("Banco Horizonte - A sua confianca, nosso compromisso!");
             System.out.println("-------------------------------------------------------");
             System.out.println("1 - Entrar");
             System.out.println("2 - Criar conta");
             System.out.println("3 - Sair");
             int opcaoUsuarioLogin = scanner.nextInt();
+            scanner.nextLine();
 
             if (opcaoUsuarioLogin > 3 || opcaoUsuarioLogin < 1) {
-                System.out.println("Digite uma opção válida");
+                System.out.println("Digite uma opcao valida");
                 continue;
             }
 
             switch (opcaoUsuarioLogin) {
                 case 1:
-                    
-                    System.out.println("Digite seu CPF:");
-                    String CpfUsuario = scanner.toString();
-                    if (CpfUsuario == null) {
-                        System.out.println("Digite um cpf válido");
+                    System.out.println("Digite seu CPF/CNPJ:");
+                    String documentoUsuario = scanner.nextLine().replaceAll("[^0-9]", "");
+
+                    if (documentoUsuario.isEmpty()) {
+                        System.out.println("Digite um CPF/CNPJ valido");
                         break;
                     }
-                    Banco.procurarCliente(CpfUsuario);
-                    
-                break;
+
+                    Cliente clienteEncontrado = banco.procurarCliente(documentoUsuario);
+
+                    if (clienteEncontrado != null) {
+                        System.out.println("Bem-vindo, " + clienteEncontrado.getName());
+                        abrirMenuCliente(scanner, cadastro, conta, clienteEncontrado);
+                    }
+
+                    break;
+
                 case 2:
                     cadastro.Cadastro();
 
                     Cliente clienteCriado = cadastro.getClienteCadastrado();
-                    banco.adicionarCliente(clienteCriado);
-                    banco.listarClientes();
+
+                    if (clienteCriado != null) {
+                        banco.adicionarCliente(clienteCriado);
+                        banco.listarClientes();
+                        abrirMenuCliente(scanner, cadastro, conta, clienteCriado);
+                    }
+
                     break;
 
                 case 3:
                     return;
             }
-
         }
+    }
 
-        /*
-         * while () {
-         * System.out.println("Menu:");
-         * System.out.println("Olá " + cadastro.getClienteCadastrado().getName());
-         * System.out.println("1 - Consultar Saldo");
-         * System.out.println("2 - Depositar");
-         * System.out.println("3 - Sacar");
-         * System.out.println("4 - Mostrar meu dados");
-         * System.out.println("5 - Sair");
-         * System.out.print("Escolha uma opção: ");
-         * 
-         * int OpcaoUsuario = scanner.nextInt();
-         * scanner.nextLine();
-         * 
-         * if (OpcaoUsuario < 1 || OpcaoUsuario > 4) {
-         * System.out.println("Digite uma opção válida");
-         * }
-         * 
-         * switch (OpcaoUsuario) {
-         * 
-         * case 1:
-         * conta.consultarSaldo();
-         * break;
-         * 
-         * case 2:
-         * conta.DepositarSaldo();
-         * break;
-         * 
-         * case 3:
-         * conta.SacarSaldo();
-         * break;
-         * 
-         * case 4:
-         * cadastro.mostrarDadosCliente();
-         * break;
-         * 
-         * case 5:
-         * return;
-         * 
-         * }
-         * 
-         * }
-         */
+    private static void abrirMenuCliente(
+            Scanner scanner,
+            CadastroBanco cadastro,
+            OperacoesBanco conta,
+            Cliente cliente
+    ) {
+        while (true) {
+            System.out.println("Menu:");
+            System.out.println("Ola " + cliente.getName());
+            System.out.println("1 - Consultar Saldo");
+            System.out.println("2 - Depositar");
+            System.out.println("3 - Sacar");
+            System.out.println("4 - Mostrar meu dados");
+            System.out.println("5 - Sair");
+            System.out.print("Escolha uma opcao: ");
+
+            int opcaoUsuario = scanner.nextInt();
+            scanner.nextLine();
+
+            if (opcaoUsuario < 1 || opcaoUsuario > 5) {
+                System.out.println("Digite uma opcao valida");
+                continue;
+            }
+
+            switch (opcaoUsuario) {
+                case 1:
+                    conta.consultarSaldo();
+                    break;
+
+                case 2:
+                    conta.DepositarSaldo();
+                    break;
+
+                case 3:
+                    conta.SacarSaldo();
+                    break;
+
+                case 4:
+                    cadastro.mostrarDadosCliente(cliente);
+                    break;
+
+                case 5:
+                    return;
+            }
+        }
     }
 }

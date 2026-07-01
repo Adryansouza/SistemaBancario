@@ -1,11 +1,9 @@
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 public class Banco {
 
     private List<Cliente> clientes = new ArrayList<>();
-    Scanner scanner = new Scanner(System.in);
 
     public void adicionarCliente(Cliente cliente) {
         clientes.add(cliente);
@@ -17,18 +15,24 @@ public class Banco {
         }
     }
 
-    public static Cliente procurarCliente(String CpfUsuario){
+    public Cliente procurarCliente(String documentoUsuario) {
+        for (Cliente cliente : clientes) {
+            if (cliente instanceof PessoaFisica) {
+                PessoaFisica pf = (PessoaFisica) cliente;
 
-        Cliente.getCpf();
-        if (getCpf == CpfUsuario) {
-            
-            System.out.println(Cliente.get);
+                if (documentoUsuario.equals(pf.getCpf())) {
+                    return cliente;
+                }
+            } else if (cliente instanceof PessoaJuridica) {
+                PessoaJuridica pj = (PessoaJuridica) cliente;
 
+                if (documentoUsuario.equals(pj.getCnpj())) {
+                    return cliente;
+                }
+            }
         }
-        
 
-
-
-
+        System.out.println("CPF/CNPJ invalido ou Conta nao cadastrada");
+        return null;
     }
 }
