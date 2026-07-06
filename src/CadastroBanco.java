@@ -30,6 +30,7 @@ public class CadastroBanco {
                     PessoaJuridica pj = new PessoaJuridica();
 
                     pj.CadastroPj();
+                    validarCnpj(pj);
 
                     clienteCadastrado = pj;
 
@@ -57,11 +58,76 @@ public class CadastroBanco {
             cpf = cpf.replaceAll("[^0-9]", "");
 
             if (cpf.length() != 11) {
-                System.out.println("CPF deve ter 11 digitos. Tente novamente.");
+                System.out.println("CPF deve ter 11 digitos, tente novamente.");
             } else {
                 cpfValido = true;
                 pf.setCpf(cpf);
             }
+        }
+    }
+
+    public void validarCnpj(PessoaJuridica pj) {
+        boolean cnpjValido = false;
+
+        while (!cnpjValido) {
+            System.out.println("Digite seu CNPJ (apenas numeros):");
+            String cnpj = scanner.nextLine();
+
+            if (!isCnpjValido(cnpj)) {
+                System.out.println("CNPJ invalido ou com formato incorreto. Tente novamente.");
+            } else {
+                cnpjValido = true;
+                pj.setCnpj(cnpj.replaceAll("[^0-9]", ""));
+                System.out.println("CNPJ validado com sucesso!");
+            }
+        }
+    }
+    
+    public static boolean isCnpjValido(String cnpj) {
+
+        cnpj = cnpj.replaceAll("[^0-9]", "");
+
+        if (cnpj.length() != 14 ||
+                cnpj.equals("00000000000000") || cnpj.equals("11111111111111") ||
+                cnpj.equals("22222222222222") || cnpj.equals("33333333333333") ||
+                cnpj.equals("44444444444444") || cnpj.equals("55555555555555") ||
+                cnpj.equals("66666666666666") || cnpj.equals("77777777777777") ||
+                cnpj.equals("88888888888888") || cnpj.equals("99999999999999")) {
+            return false;
+        }
+
+        try {
+
+            int soma = 0;
+            int peso = 5;
+            for (int i = 0; i < 12; i++) {
+                int num = (int) (cnpj.charAt(i) - 48);
+                soma += (num * peso);
+                peso--;
+                if (peso < 2)
+                    peso = 9;
+            }
+
+            int resto = soma % 11;
+            char digito13 = (resto < 2) ? '0' : (char) ((11 - resto) + 48);
+
+            soma = 0;
+            peso = 6;
+            for (int i = 0; i < 13; i++) {
+                int num = (int) (cnpj.charAt(i) - 48);
+                soma += (num * peso);
+                peso--;
+                if (peso < 2)
+                    peso = 9;
+            }
+
+            resto = soma % 11;
+            char digito14 = (resto < 2) ? '0' : (char) ((11 - resto) + 48);
+
+            return (digito13 == cnpj.charAt(12)) && (digito14 == cnpj.charAt(13));
+
+        } catch (Exception e) {
+            return false;
         }
     }
 

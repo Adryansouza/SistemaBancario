@@ -7,7 +7,6 @@ public class Main {
 
         CadastroBanco cadastro = new CadastroBanco();
         Banco banco = new Banco();
-        OperacoesBanco conta = new OperacoesBanco();
 
         while (true) {
 
@@ -17,11 +16,18 @@ public class Main {
             System.out.println("1 - Entrar");
             System.out.println("2 - Criar conta");
             System.out.println("3 - Sair");
-            int opcaoUsuarioLogin = scanner.nextInt();
-            scanner.nextLine();
+            int opcaoUsuarioLogin = 0;
 
-            if (opcaoUsuarioLogin > 3 || opcaoUsuarioLogin < 1) {
+            try {
+                opcaoUsuarioLogin = scanner.nextInt();
+                scanner.nextLine();
+                if (opcaoUsuarioLogin > 3 || opcaoUsuarioLogin < 1) {
+                    System.out.println("Digite uma opcao valida");
+                    continue;
+                }
+            } catch (Exception e) {
                 System.out.println("Digite uma opcao valida");
+                scanner.nextLine();
                 continue;
             }
 
@@ -39,7 +45,7 @@ public class Main {
 
                     if (clienteEncontrado != null) {
                         System.out.println("Bem-vindo, " + clienteEncontrado.getName());
-                        abrirMenuCliente(scanner, cadastro, conta, clienteEncontrado);
+                        abrirMenuCliente(scanner, cadastro, clienteEncontrado.getConta(), clienteEncontrado);
                     }
 
                     break;
@@ -52,7 +58,7 @@ public class Main {
                     if (clienteCriado != null) {
                         banco.adicionarCliente(clienteCriado);
                         banco.listarClientes();
-                        abrirMenuCliente(scanner, cadastro, conta, clienteCriado);
+                        abrirMenuCliente(scanner, cadastro, clienteCriado.getConta(), clienteCriado);
                     }
 
                     break;
@@ -67,8 +73,7 @@ public class Main {
             Scanner scanner,
             CadastroBanco cadastro,
             OperacoesBanco conta,
-            Cliente cliente
-    ) {
+            Cliente cliente) {
         while (true) {
             System.out.println("Menu:");
             System.out.println("Ola " + cliente.getName());
@@ -79,11 +84,19 @@ public class Main {
             System.out.println("5 - Sair");
             System.out.print("Escolha uma opcao: ");
 
-            int opcaoUsuario = scanner.nextInt();
-            scanner.nextLine();
+            int opcaoUsuario = 0;
 
-            if (opcaoUsuario < 1 || opcaoUsuario > 5) {
-                System.out.println("Digite uma opcao valida");
+            try {
+                opcaoUsuario = scanner.nextInt();
+                scanner.nextLine();
+
+                if (opcaoUsuario < 1 || opcaoUsuario > 5) {
+                    System.out.println("Digite uma opcao valida");
+                    continue;
+                }
+            } catch (Exception e) {
+                System.out.println("Erro: Digite apenas numeros!");
+                scanner.nextLine();
                 continue;
             }
 

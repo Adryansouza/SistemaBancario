@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.jar.Attributes.Name;
 
 public class PessoaFisica extends Cliente {
 
@@ -32,14 +33,50 @@ public class PessoaFisica extends Cliente {
         return address;
     }
 
+    /**
+     * 
+     */
     public void CadastroPF() {
-        System.out.println("Digite seu nome: ");
-        setName(scanner.nextLine());
+        // 1 validar nome
+        boolean nomeValido = false;
+        while (!nomeValido) {
+            System.out.println("Digite seu nome: ");
+            String nomeDigitado = scanner.nextLine();
 
-        System.out.println("Digite sua data de nascimento: ");
-        setAge(scanner.nextLine());
+            if (nomeDigitado.isBlank()) {
+                System.out.println("Erro: O nome nao pode ficar em branco! Tente novamente.");
+            } else {
+                setName(nomeDigitado);
+                nomeValido = true;
+            }
+        }
 
-        System.out.println("Digite seu endereco: ");
-        setAddress(scanner.nextLine());
+        // 2 validar data
+        boolean dataValida = false;
+        while (!dataValida) {
+            System.out.println("Digite sua data de nascimento (DD/MM/AAAA): ");
+            String dataDigitada = scanner.nextLine();
+
+            if (dataDigitada.isBlank()) {
+                System.out.println("Erro: A data nao pode ficar em branco!");
+            } else {
+                setAge(dataDigitada);
+                dataValida = true;
+            }
+        }
+
+        // 3 validar endereco
+        boolean enderecoValido = false;
+        while (!enderecoValido) {
+            System.out.println("Digite seu endereco: ");
+            String enderecoDigitado = scanner.nextLine();
+
+            if (enderecoDigitado.isBlank()) {
+                System.out.println("Erro: O endereco nao pode ficar em branco!");
+            } else {
+                setAddress(enderecoDigitado);
+                enderecoValido = true;
+            }
+        }
     }
 }

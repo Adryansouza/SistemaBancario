@@ -24,16 +24,43 @@ public class PessoaJuridica extends Cliente {
     }
 
     public void CadastroPj() {
-        System.out.print("Nome: ");
-        setName(scanner.nextLine());
+        boolean nomeValido = false;
+        while (!nomeValido) {
+            System.out.print("Nome: ");
+            String nomeDigitado = scanner.nextLine();
 
-        System.out.print("Telefone: ");
-        setPhone(scanner.nextLine());
+            if (nomeDigitado.isBlank()) {
+                System.out.println("Erro: O nome nao pode ficar em branco! Tente novamente.");
+            } else {
+                setName(nomeDigitado);
+                nomeValido = true;
+            }
+        }
 
-        System.out.print("CNPJ: ");
-        setCnpj(scanner.nextLine().replaceAll("[^0-9]", ""));
+        boolean telefoneValido = false;
+        while (!telefoneValido) {
+            System.out.print("Telefone: ");
+            String telefoneDigitado = scanner.nextLine();
 
-        System.out.print("Razao Social: ");
-        setRazaoSocial(scanner.nextLine());
+            if (telefoneDigitado.isBlank()) {
+                System.out.println("Erro: O telefone nao pode ficar em branco! Tente novamente.");
+            } else {
+                setPhone(telefoneDigitado);
+                telefoneValido = true;
+            }
+        }
+
+        boolean razaoValida = false;
+        while (!razaoValida) {
+            System.out.print("Razao Social: ");
+            String razaoDigitada = scanner.nextLine();
+
+            if (razaoDigitada.isBlank()) {
+                System.out.println("Erro: A razao social nao pode ficar em branco! Tente novamente.");
+            } else {
+                setRazaoSocial(razaoDigitada);
+                razaoValida = true;
+            }
+        }
     }
 }

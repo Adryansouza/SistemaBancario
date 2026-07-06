@@ -21,5 +21,11 @@ public class Cliente {
         this.phone = phone;
     }
 
+    private OperacoesBanco conta = new OperacoesBanco(); 
 
+    // NOVO MÉTODO GETTER:
+    public OperacoesBanco getConta() {
+        return this.conta;
+    }
 }
+
