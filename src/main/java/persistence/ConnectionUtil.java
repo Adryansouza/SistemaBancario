@@ -4,16 +4,20 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+// Esta classe abre a conexao entre o Java e o banco de dados MySQL.
 public class ConnectionUtil {
-    private static final String URL = "jdbc:mysql://localhost:3306/database_banco";
-    private static final String USUARIO = "USUARIO";
-    private static final String SENHA = "SENHA";
 
     public static Connection conectar() throws SQLException {
-        return DriverManager.getConnection(URL, USUARIO, SENHA);
+        String url = DatabaseConfig.getUrl();
+        String usuario = DatabaseConfig.getUsuario();
+        String senha = DatabaseConfig.getSenha();
+
+        if (url == null || usuario == null || senha == null) {
+            throw new SQLException("Configure as variaveis de ambiente DB_URL, DB_USER e DB_PASSWORD.");
+        }
+
+        return DriverManager.getConnection(url, usuario, senha);
     }
-
-
 }
 
 

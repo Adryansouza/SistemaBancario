@@ -1,15 +1,17 @@
-package persistence;
+package repository;
 
 import model.Cliente;
 import model.PessoaFisica;
 import model.PessoaJuridica;
+import persistence.ConnectionUtil;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class Database {
+// Esta classe conversa diretamente com o MySQL para salvar, buscar, atualizar e deletar clientes.
+public class ClienteRepository {
 
 
     public void adicionarCliente(Cliente cliente) throws SQLException {
@@ -125,9 +127,28 @@ public class Database {
         return null;
     }
 
-    public void atualizarCliente() {
+    public void atualizarCliente(Cliente cliente) throws SQLException {
+           String sql = """
+            UPDATE cliente
+            SET nome = ?, telefone = ?, endereco = ?
+            WHERE documento = ?
+            """;
 
-    }
+
+        try ( Connection connection = ConnectionUtil.conectar();
+               PreparedStatement statement = connection.prepareStatement(sql);
+        ){ 
+                statement.setString(1, cliente.getNome());
+                statement.setString(2, cliente.getTelefone());
+                statement.setString(3, cliente.getEndereco());
+                statement.setString(4, cliente.getDocumento());
+
+                statement.executeUpdate();
+        } catch (Exception e) {
+                System.out.println("Erro ao atualizar cliente no banco de dados.");
+                System.out.println("Detalhes do erro: " + e.getMessage());
+        }    
+}
 
     public void deletarCliente() {
 

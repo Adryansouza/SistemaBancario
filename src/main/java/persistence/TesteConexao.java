@@ -2,6 +2,7 @@ package persistence;
 
 import java.sql.Connection;
 
+// Esta classe serve apenas para testar se a conexao com o MySQL esta funcionando.
 public class TesteConexao {
 
 

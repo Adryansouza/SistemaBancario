@@ -1,19 +1,20 @@
 package app;
 
-import model.Banco;
-import model.CadastroBanco;
 import model.Cliente;
-import model.OperacoesBanco;
+import model.ContaBancaria;
+import service.CadastroService;
+import service.ClienteService;
 
 import java.util.Scanner;
 
+// Esta classe e a porta de entrada do programa: mostra os menus e chama as outras classes.
 public class Main {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
-        CadastroBanco cadastro = new CadastroBanco();
-        Banco banco = new Banco();
+        CadastroService cadastro = new CadastroService();
+        ClienteService clienteService = new ClienteService();
 
 
 
@@ -50,11 +51,11 @@ public class Main {
                         break;
                     }
 
-                    Cliente clienteEncontrado = banco.procurarCliente(documentoUsuario);
+                    Cliente clienteEncontrado = clienteService.procurarCliente(documentoUsuario);
 
                     if (clienteEncontrado != null) {
                         System.out.println("Bem-vindo, " + clienteEncontrado.getNome());
-                        abrirMenuCliente(scanner, cadastro, clienteEncontrado.getConta(), clienteEncontrado);
+                        abrirMenuCliente(scanner, cadastro, clienteService, clienteEncontrado.getConta(), clienteEncontrado);
                     }
 
                     break;
@@ -68,6 +69,7 @@ public class Main {
                         abrirMenuCliente(
                                 scanner,
                                 cadastro,
+                                clienteService,
                                 clienteCriado.getConta(),
                                 clienteCriado
                         );
@@ -81,19 +83,21 @@ public class Main {
         }
     }
 
-    private static void abrirMenuCliente(
-            Scanner scanner,
-            CadastroBanco cadastro,
-            OperacoesBanco conta,
-            Cliente cliente) {
+   private static void abrirMenuCliente(
+        Scanner scanner,
+        CadastroService cadastro,
+        ClienteService clienteService,
+        ContaBancaria conta,
+        Cliente cliente) {
         while (true) {
             System.out.println("Menu:");
-            System.out.println("Ola" + cliente.getNome());
+            System.out.println("Ola " + cliente.getNome());
             System.out.println("1 - Consultar Saldo");
             System.out.println("2 - Depositar");
             System.out.println("3 - Sacar");
             System.out.println("4 - Mostrar meu dados");
-            System.out.println("5 - Sair");
+            System.out.println("5 - Alterar cadastro");
+            System.out.println("6 - Sair");
 
             int opcaoUsuario = 0;
 
@@ -101,7 +105,7 @@ public class Main {
                 opcaoUsuario = scanner.nextInt();
                 scanner.nextLine();
 
-                if (opcaoUsuario < 1 || opcaoUsuario > 5) {
+                if (opcaoUsuario < 1 || opcaoUsuario > 6) {
                     System.out.println("Digite uma opcao valida");
                     continue;
                 }
@@ -125,11 +129,15 @@ public class Main {
                     break;
 
                 case 4:
-                    cadastro.mostrarDadosCliente(cliente);
+                    clienteService.mostrarDadosCliente(cliente);
                     break;
 
                 case 5:
-                    return;
+                     cadastro.atualizarCadastro(cliente);
+                    break;
+                    
+                case 6:
+                    return;    
             }
         }
     }

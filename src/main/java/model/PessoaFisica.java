@@ -2,6 +2,7 @@ package model;
 
 import java.util.Scanner;
 
+// Esta classe representa um cliente pessoa fisica, ou seja, uma pessoa com CPF.
 public class PessoaFisica extends Cliente {
 
     Scanner scanner = new Scanner(System.in);
@@ -79,6 +80,7 @@ public class PessoaFisica extends Cliente {
                 System.out.println("Erro: O endereco nao pode ficar em branco!");
             } else {
                 setAddress(enderecoDigitado);
+                setEndereco(enderecoDigitado);
                 enderecoValido = true;
             }
         }

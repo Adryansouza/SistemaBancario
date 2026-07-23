@@ -6,7 +6,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
-public class OperacoesBanco {
+// Esta classe representa a conta do cliente e controla saldo, deposito, saque e consulta.
+public class ContaBancaria {
     Scanner scanner = new Scanner(System.in);
     private BigDecimal saldo = BigDecimal.ZERO;
 

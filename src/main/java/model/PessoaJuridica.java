@@ -1,11 +1,8 @@
 package model;
 
-import persistence.Database;
-
 import java.util.Scanner;
 
-import static model.Cliente.*;
-
+// Esta classe representa um cliente pessoa juridica, ou seja, uma empresa com CNPJ.
 public class PessoaJuridica extends Cliente {
 
     Scanner scanner = new Scanner(System.in);
@@ -46,19 +43,6 @@ public class PessoaJuridica extends Cliente {
             } else {
                 setNome(nomeDigitado);
                 nomeValido = true;
-            }
-        }
-
-        boolean telefoneValido = false;
-        while (!telefoneValido) {
-            System.out.print("Telefone: ");
-            String telefoneDigitado = scanner.nextLine();
-
-            if (telefoneDigitado.isBlank()) {
-                System.out.println("Erro: O telefone nao pode ficar em branco! Tente novamente.");
-            } else {
-                setTelefone(telefoneDigitado);
-                telefoneValido = true;
             }
         }
 

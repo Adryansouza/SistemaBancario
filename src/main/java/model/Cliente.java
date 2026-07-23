@@ -1,5 +1,6 @@
 package model;
 
+// Esta classe guarda os dados que todo cliente tem, tanto pessoa fisica quanto juridica.
 public abstract class Cliente {
 
     private String nome;
@@ -7,7 +8,7 @@ public abstract class Cliente {
     private String telefone;
     private String endereco;
 
-    private OperacoesBanco conta = new OperacoesBanco();
+    private ContaBancaria conta = new ContaBancaria();
 
     public String getNome() {
         return nome;
@@ -41,11 +42,11 @@ public abstract class Cliente {
         this.endereco = endereco;
     }
 
-    public OperacoesBanco getConta() {
+    public ContaBancaria getConta() {
         return conta;
     }
 
-    public void setConta(OperacoesBanco conta) {
+    public void setConta(ContaBancaria conta) {
         this.conta = conta;
     }
 
