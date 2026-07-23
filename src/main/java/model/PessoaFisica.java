@@ -1,5 +1,6 @@
+package model;
+
 import java.util.Scanner;
-import java.util.jar.Attributes.Name;
 
 public class PessoaFisica extends Cliente {
 
@@ -33,9 +34,12 @@ public class PessoaFisica extends Cliente {
         return address;
     }
 
-    /**
-     * 
-     */
+
+    @Override
+    public String getTipoCliente() {
+        return "FISICA";
+    }
+
     public void CadastroPF() {
         // 1 validar nome
         boolean nomeValido = false;
@@ -46,7 +50,7 @@ public class PessoaFisica extends Cliente {
             if (nomeDigitado.isBlank()) {
                 System.out.println("Erro: O nome nao pode ficar em branco! Tente novamente.");
             } else {
-                setName(nomeDigitado);
+                setNome(nomeDigitado);
                 nomeValido = true;
             }
         }

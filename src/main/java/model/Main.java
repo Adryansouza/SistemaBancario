@@ -1,4 +1,7 @@
+package model;
+
 import java.util.Scanner;
+
 
 public class Main {
     public static void main(String[] args) {
@@ -7,6 +10,8 @@ public class Main {
 
         CadastroBanco cadastro = new CadastroBanco();
         Banco banco = new Banco();
+
+
 
         while (true) {
 
@@ -34,18 +39,29 @@ public class Main {
             switch (opcaoUsuarioLogin) {
                 case 1:
                     System.out.println("Digite seu CPF/CNPJ:");
-                    String documentoUsuario = scanner.nextLine().replaceAll("[^0-9]", "");
+
+                    String documentoUsuario =
+                            scanner.nextLine().replaceAll("[^0-9]", "");
 
                     if (documentoUsuario.isEmpty()) {
-                        System.out.println("Digite um CPF/CNPJ valido");
+                        System.out.println("Digite um CPF/CNPJ válido.");
                         break;
                     }
 
-                    Cliente clienteEncontrado = banco.procurarCliente(documentoUsuario);
+                    Cliente clienteEncontrado =
+                            banco.procurarCliente(documentoUsuario);
 
                     if (clienteEncontrado != null) {
-                        System.out.println("Bem-vindo, " + clienteEncontrado.getName());
-                        abrirMenuCliente(scanner, cadastro, clienteEncontrado.getConta(), clienteEncontrado);
+                        System.out.println(
+                                "Bem-vindo, " + clienteEncontrado.getNome()
+                        );
+
+                        abrirMenuCliente(
+                                scanner,
+                                cadastro,
+                                clienteEncontrado.getConta(),
+                                clienteEncontrado
+                        );
                     }
 
                     break;
@@ -56,9 +72,12 @@ public class Main {
                     Cliente clienteCriado = cadastro.getClienteCadastrado();
 
                     if (clienteCriado != null) {
-                        banco.adicionarCliente(clienteCriado);
-                        banco.listarClientes();
-                        abrirMenuCliente(scanner, cadastro, clienteCriado.getConta(), clienteCriado);
+                        abrirMenuCliente(
+                                scanner,
+                                cadastro,
+                                clienteCriado.getConta(),
+                                clienteCriado
+                        );
                     }
 
                     break;
@@ -76,13 +95,12 @@ public class Main {
             Cliente cliente) {
         while (true) {
             System.out.println("Menu:");
-            System.out.println("Ola " + cliente.getName());
+            System.out.println("Ola" + cliente.getNome());
             System.out.println("1 - Consultar Saldo");
             System.out.println("2 - Depositar");
             System.out.println("3 - Sacar");
             System.out.println("4 - Mostrar meu dados");
             System.out.println("5 - Sair");
-            System.out.print("Escolha uma opcao: ");
 
             int opcaoUsuario = 0;
 

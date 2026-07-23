@@ -1,4 +1,10 @@
+package model;
+
+import persistence.Database;
+
 import java.util.Scanner;
+
+import static model.Cliente.*;
 
 public class PessoaJuridica extends Cliente {
 
@@ -23,8 +29,14 @@ public class PessoaJuridica extends Cliente {
         this.razaoSocial = razaoSocial;
     }
 
+    @Override
+    public String getTipoCliente() {
+        return "JURIDICA";
+    }
+
     public void CadastroPj() {
         boolean nomeValido = false;
+
         while (!nomeValido) {
             System.out.print("Nome: ");
             String nomeDigitado = scanner.nextLine();
@@ -32,7 +44,7 @@ public class PessoaJuridica extends Cliente {
             if (nomeDigitado.isBlank()) {
                 System.out.println("Erro: O nome nao pode ficar em branco! Tente novamente.");
             } else {
-                setName(nomeDigitado);
+                setNome(nomeDigitado);
                 nomeValido = true;
             }
         }
@@ -45,7 +57,7 @@ public class PessoaJuridica extends Cliente {
             if (telefoneDigitado.isBlank()) {
                 System.out.println("Erro: O telefone nao pode ficar em branco! Tente novamente.");
             } else {
-                setPhone(telefoneDigitado);
+                setTelefone(telefoneDigitado);
                 telefoneValido = true;
             }
         }
@@ -62,5 +74,7 @@ public class PessoaJuridica extends Cliente {
                 razaoValida = true;
             }
         }
+
+
     }
 }

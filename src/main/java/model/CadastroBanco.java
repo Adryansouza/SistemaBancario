@@ -1,9 +1,15 @@
+package model;
+
+import persistence.Database;
+
+import javax.xml.crypto.Data;
 import java.util.Scanner;
 
 public class CadastroBanco {
 
     Scanner scanner = new Scanner(System.in);
     private Cliente clienteCadastrado;
+    private Database database = new Database();
 
     public Cliente getClienteCadastrado() {
         return clienteCadastrado;
@@ -15,13 +21,16 @@ public class CadastroBanco {
             String opcaoLogin = scanner.nextLine().toLowerCase();
 
             switch (opcaoLogin) {
+
                 case "pf":
                     PessoaFisica pf = new PessoaFisica();
+
 
                     pf.CadastroPF();
                     validarCpf(pf);
 
                     clienteCadastrado = pf;
+                    database.adicionarCliente(clienteCadastrado);
 
                     System.out.println("Pessoa fisica cadastrada com sucesso!");
                     break;
@@ -29,10 +38,12 @@ public class CadastroBanco {
                 case "pj":
                     PessoaJuridica pj = new PessoaJuridica();
 
+
                     pj.CadastroPj();
                     validarCnpj(pj);
 
                     clienteCadastrado = pj;
+                    database.adicionarCliente(clienteCadastrado);
 
                     System.out.println("Pessoa juridica cadastrada com sucesso!");
                     break;
@@ -45,6 +56,7 @@ public class CadastroBanco {
         } catch (Exception e) {
             System.out.println("Erro ao realizar cadastro: " + e.getMessage());
             e.printStackTrace();
+            clienteCadastrado = null;
         }
     }
 
@@ -61,7 +73,7 @@ public class CadastroBanco {
                 System.out.println("CPF deve ter 11 digitos, tente novamente.");
             } else {
                 cpfValido = true;
-                pf.setCpf(cpf);
+                pf.setDocumento(cpf);
             }
         }
     }
@@ -77,7 +89,7 @@ public class CadastroBanco {
                 System.out.println("CNPJ invalido ou com formato incorreto. Tente novamente.");
             } else {
                 cnpjValido = true;
-                pj.setCnpj(cnpj.replaceAll("[^0-9]", ""));
+                pj.setDocumento(cnpj.replaceAll("[^0-9]", ""));
                 System.out.println("CNPJ validado com sucesso!");
             }
         }
@@ -139,7 +151,7 @@ public class CadastroBanco {
         if (cliente instanceof PessoaFisica) {
             PessoaFisica pf = (PessoaFisica) cliente;
 
-            System.out.println("Nome: " + pf.getName());
+            System.out.println("Nome: " + pf.getNome());
             System.out.println("CPF: " + pf.getCpf());
             System.out.println("Nascimento: " + pf.getAge());
             System.out.println("Endereco: " + pf.getAddress());
@@ -147,8 +159,8 @@ public class CadastroBanco {
         } else if (cliente instanceof PessoaJuridica) {
             PessoaJuridica pj = (PessoaJuridica) cliente;
 
-            System.out.println("Nome: " + pj.getName());
-            System.out.println("Telefone: " + pj.getPhone());
+            System.out.println("Nome: " + pj.getNome());
+            System.out.println("Telefone: " + pj.getTelefone());
             System.out.println("CNPJ: " + pj.getCnpj());
             System.out.println("Razao Social: " + pj.getRazaoSocial());
         }
