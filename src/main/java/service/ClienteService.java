@@ -6,51 +6,51 @@ import model.PessoaJuridica;
 import repository.ClienteRepository;
 
 import java.sql.SQLException;
+import java.util.Scanner;
 
-// Esta classe cuida das acoes do sistema relacionadas ao cliente, como buscar e mostrar dados.
 public class ClienteService {
 
-  
     private final ClienteRepository clienteRepository = new ClienteRepository();
+    private final Scanner scanner = new Scanner(System.in);
 
     public Cliente procurarCliente(String documentoUsuario) {
-
-
-        String documentoLimpo =
-                documentoUsuario.replaceAll("[^0-9]", "");
+        String documentoLimpo = documentoUsuario.replaceAll("[^0-9]", "");
 
         if (documentoLimpo.isBlank()) {
-            System.out.println("Digite um CPF/CNPJ válido.");
+            System.out.println("Digite um CPF/CNPJ valido.");
             return null;
         }
 
         try {
-            Cliente clienteEncontrado =
-                    clienteRepository.buscarCliente(documentoLimpo);
+            Cliente clienteEncontrado = clienteRepository.buscarCliente(documentoLimpo);
 
             if (clienteEncontrado == null) {
-                System.out.println(
-                        "CPF/CNPJ não cadastrado no banco."
-                );
+                System.out.println("CPF/CNPJ nao cadastrado no banco.");
+                return null;
             }
 
+            boolean senhaEncontrada = false;
+
+            while (!senhaEncontrada) {
+                System.out.println("Digite sua senha:");
+                String senhaDigitada = scanner.nextLine();
+
+                if (!senhaDigitada.equals(clienteEncontrado.getSenha())) {
+                    System.out.println("Senha invalida.");
+                } else {
+                    senhaEncontrada = true;
+                }
+            }
+
+            System.out.println("Login realizado com sucesso.");
             return clienteEncontrado;
 
         } catch (SQLException e) {
-            System.out.println(
-                    "Erro ao buscar cliente no banco de dados."
-            );
-
-            System.out.println(
-                    "Detalhes do erro: " + e.getMessage()
-            );
-
+            System.out.println("Erro ao buscar cliente no banco de dados.");
+            System.out.println("Detalhes do erro: " + e.getMessage());
             return null;
         }
     }
-
-   
-   
 
     public void mostrarDadosCliente(Cliente cliente) {
         if (cliente == null || cliente.getDocumento() == null) {

@@ -7,6 +7,7 @@ public abstract class Cliente {
     private String documento;
     private String telefone;
     private String endereco;
+    private String senha;
 
     private ContaBancaria conta = new ContaBancaria();
 
@@ -50,9 +51,16 @@ public abstract class Cliente {
         this.conta = conta;
     }
 
-
     public abstract String getTipoCliente();
 
     public void setTipoCliente(String tipoCliente) {
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
     }
 }

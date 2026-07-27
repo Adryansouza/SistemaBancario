@@ -2,7 +2,6 @@ package model;
 
 import java.util.Scanner;
 
-// Esta classe representa um cliente pessoa fisica, ou seja, uma pessoa com CPF.
 public class PessoaFisica extends Cliente {
 
     Scanner scanner = new Scanner(System.in);
@@ -35,17 +34,15 @@ public class PessoaFisica extends Cliente {
         return address;
     }
 
-
     @Override
     public String getTipoCliente() {
         return "FISICA";
     }
 
     public void CadastroPF() {
-        // 1 validar nome
         boolean nomeValido = false;
         while (!nomeValido) {
-            System.out.println("Digite seu nome: ");
+            System.out.println("Digite seu nome completo: ");
             String nomeDigitado = scanner.nextLine();
 
             if (nomeDigitado.isBlank()) {
@@ -56,7 +53,6 @@ public class PessoaFisica extends Cliente {
             }
         }
 
-        // 2 validar data
         boolean dataValida = false;
         while (!dataValida) {
             System.out.println("Digite sua data de nascimento (DD/MM/AAAA): ");
@@ -70,7 +66,6 @@ public class PessoaFisica extends Cliente {
             }
         }
 
-        // 3 validar endereco
         boolean enderecoValido = false;
         while (!enderecoValido) {
             System.out.println("Digite seu endereco: ");

@@ -7,7 +7,6 @@ import repository.ClienteRepository;
 
 import java.util.Scanner;
 
-// Esta classe cuida do cadastro: pergunta os dados, valida CPF/CNPJ e manda salvar.
 public class CadastroService {
 
     Scanner scanner = new Scanner(System.in);
@@ -31,6 +30,7 @@ public class CadastroService {
                     pf.CadastroPF();
                     validarCpf(pf);
                     validarTelefone(pf);
+                    validarSenha(pf);
 
                     clienteCadastrado = pf;
                     clienteRepository.adicionarCliente(clienteCadastrado);
@@ -162,6 +162,37 @@ public class CadastroService {
         }
     }
 
+    public void validarSenha(PessoaFisica pf) {
+
+        boolean senhaValida = false;
+
+        while (!senhaValida) {
+
+            System.out.print("Digite uma senha de 8 dígitos (apenas números): ");
+            String senhaDigitada = scanner.nextLine().trim();
+
+            if (senhaDigitada.isBlank()) {
+                System.out.println("Erro: A senha não pode ficar em branco.\n");
+                continue;
+            }
+
+            if (!senhaDigitada.matches("\\d+")) {
+                System.out.println("Erro: A senha deve conter apenas números.\n");
+                continue;
+            }
+
+            if (senhaDigitada.length() != 8) {
+                System.out.println("Erro: A senha deve possuir exatamente 8 dígitos.\n");
+                continue;
+            }
+
+            pf.setSenha(senhaDigitada);
+            senhaValida = true;
+
+            System.out.println("Senha cadastrada com sucesso!");
+        }
+    }
+
     public void atualizarCadastro(Cliente cliente) {
 
         ClienteService clienteService = new ClienteService();
@@ -225,7 +256,6 @@ public class CadastroService {
                         break;
 
                     case 4:
-                        // tenho que validar se é pessoa fisica ou juridica a conta
                         String documentoAtual = cliente.getDocumento();
 
                         Cliente clienteDoBanco = clienteRepository.buscarCliente(documentoAtual);
@@ -258,7 +288,7 @@ public class CadastroService {
                         } else {
                             System.out.println("Tipo de cliente invalido.");
                         }
-                    break;
+                        break;
 
                     case 5:
 
@@ -273,8 +303,10 @@ public class CadastroService {
     }
 
     private void atualizarDadosComuns(Cliente cliente) {
-        cliente.setNome(lerCampoObrigatorio("Digite seu nome: ", "Erro: O nome nao pode ficar em branco! Tente novamente."));
-        cliente.setTelefone(lerCampoObrigatorio("Digite seu telefone: ", "Erro: O telefone nao pode ficar em branco! Tente novamente."));
+        cliente.setNome(
+                lerCampoObrigatorio("Digite seu nome: ", "Erro: O nome nao pode ficar em branco! Tente novamente."));
+        cliente.setTelefone(lerCampoObrigatorio("Digite seu telefone: ",
+                "Erro: O telefone nao pode ficar em branco! Tente novamente."));
         cliente.setEndereco(lerCampoObrigatorio("Digite seu endereco: ", "Erro: O endereco nao pode ficar em branco!"));
     }
 
