@@ -165,8 +165,6 @@ public class CadastroService {
         }
     }
 
-    
-
     public static boolean isCnpjValido(String cnpj) {
 
         cnpj = cnpj.replaceAll("[^0-9]", "");
@@ -258,7 +256,8 @@ public class CadastroService {
                 2 - Telefone
                 3 - Endereço
                 4 - Alterar tudo
-                5 - Voltar
+                5 - Senha
+                6 - Voltar
                 Escolha uma opção: """);
 
         int opcaoEscolhida = scanner.nextInt();
@@ -344,6 +343,40 @@ public class CadastroService {
                         break;
 
                     case 5:
+                        String documentoLimpo = cliente.getDocumento();
+                        Cliente clienteEncontrado = clienteRepository.buscarCliente(documentoLimpo);
+
+                        System.out.println("Digite sua senha atual: ");
+                        String senhaAtual = scanner.next();
+
+                        if (!senhaAtual.equals(clienteEncontrado.getSenha())) {
+                            System.out.println("Senha atual incorreta.");
+                            break;
+                        }
+                        System.out.println("Digite a nova senha: ");
+                        String novaSenha = scanner.next();
+
+                        System.out.println("Digite a nova senha novamente: ");
+                        String confirmarNovaSenha = scanner.next();
+
+                        if (!novaSenha.equals(confirmarNovaSenha)) {
+                            System.out.println("As senhas nao sao iguais.");
+                            break;
+                        }
+
+                        if (!novaSenha.matches("\\d{8}")) {
+                            System.out.println("A senha deve conter exatamente 8 numeros.");
+                            break;
+                        }
+
+                        clienteRepository.atualizarSenha(documentoLimpo, novaSenha);
+                        cliente.setSenha(novaSenha);
+
+                        System.out.println("Senha alterada com sucesso!");
+                        
+
+                        break;
+                    case 6:
 
                         break;
                 }

@@ -149,6 +149,23 @@ public class ClienteRepository {
                 }
         }
 
+        public void atualizarSenha(String documento, String novaSenha) throws SQLException {
+                String sql = """
+                                UPDATE cliente
+                                SET senha = ?
+                                WHERE documento = ?
+                                """;
+
+                try (
+                                Connection connection = ConnectionUtil.conectar();
+                                PreparedStatement statement = connection.prepareStatement(sql)) {
+                        statement.setString(1, novaSenha);
+                        statement.setString(2, documento);
+
+                        statement.executeUpdate();
+                }
+        }
+
         public void deletarCliente() {
 
         }
