@@ -54,6 +54,11 @@ public class Main {
                     Cliente clienteEncontrado = clienteService.procurarCliente(documentoUsuario);
 
                     if (clienteEncontrado != null) {
+                        if (clienteEncontrado.getConta() == null) {
+                            System.out.println("Conta bancaria nao encontrada para este cliente.");
+                            break;
+                        }
+
                         System.out.println("Bem-vindo, " + clienteEncontrado.getNome());
                         abrirMenuCliente(scanner, cadastro, clienteService, clienteEncontrado.getConta(), clienteEncontrado);
                     }
@@ -66,6 +71,11 @@ public class Main {
                     Cliente clienteCriado = cadastro.getClienteCadastrado();
 
                     if (clienteCriado != null) {
+                        if (clienteCriado.getConta() == null) {
+                            System.out.println("Conta bancaria nao foi criada.");
+                            break;
+                        }
+
                         abrirMenuCliente(
                                 scanner,
                                 cadastro,

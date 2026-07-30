@@ -3,6 +3,7 @@ package model;
 // Esta classe guarda os dados que todo cliente tem, tanto pessoa fisica quanto juridica.
 public abstract class Cliente {
 
+    private Long id;
     private String nome;
     private String documento;
     private String telefone;
@@ -10,6 +11,14 @@ public abstract class Cliente {
     private String senha;
 
     private ContaBancaria conta = new ContaBancaria();
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getNome() {
         return nome;

@@ -1,9 +1,11 @@
 package service;
 
 import model.Cliente;
+import model.ContaBancaria;
 import model.PessoaFisica;
 import model.PessoaJuridica;
 import repository.ClienteRepository;
+import repository.ContasRepository;
 
 import java.util.Scanner;
 
@@ -12,6 +14,7 @@ public class CadastroService {
     Scanner scanner = new Scanner(System.in);
     private Cliente clienteCadastrado;
     private ClienteRepository clienteRepository = new ClienteRepository();
+    private ContasRepository contasRepository = new ContasRepository();
 
     public Cliente getClienteCadastrado() {
         return clienteCadastrado;
@@ -27,28 +30,36 @@ public class CadastroService {
                 case "pf":
                     PessoaFisica pf = new PessoaFisica();
 
-                    pf.CadastroPF();
+                    cadastrarDadosPessoaFisica(pf);
                     validarCpf(pf);
                     validarTelefone(pf);
                     validarSenha(pf);
 
                     clienteCadastrado = pf;
-                    clienteRepository.adicionarCliente(clienteCadastrado);
+                    Long clienteIdPf = clienteRepository.adicionarCliente(clienteCadastrado);
+                    ContaBancaria contaPf = contasRepository.criarContaPadrao(clienteIdPf, lerUfAgencia());
+                    clienteCadastrado.setConta(contaPf);
 
                     System.out.println("Pessoa fisica cadastrada com sucesso!");
+                    System.out.println("Agencia: " + contaPf.getAgencia());
+                    System.out.println("Conta: " + contaPf.getNumeroConta());
                     break;
 
                 case "pj":
                     PessoaJuridica pj = new PessoaJuridica();
 
-                    pj.CadastroPj();
+                    cadastrarDadosPessoaJuridica(pj);
                     validarCnpj(pj);
                     validarTelefone(pj);
 
                     clienteCadastrado = pj;
-                    clienteRepository.adicionarCliente(clienteCadastrado);
+                    Long clienteIdPj = clienteRepository.adicionarCliente(clienteCadastrado);
+                    ContaBancaria contaPj = contasRepository.criarContaPadrao(clienteIdPj, lerUfAgencia());
+                    clienteCadastrado.setConta(contaPj);
 
                     System.out.println("Pessoa juridica cadastrada com sucesso!");
+                    System.out.println("Agencia: " + contaPj.getAgencia());
+                    System.out.println("Conta: " + contaPj.getNumeroConta());
                     break;
 
                 default:
@@ -61,6 +72,46 @@ public class CadastroService {
             e.printStackTrace();
             clienteCadastrado = null;
         }
+    }
+
+    public void cadastrarDadosPessoaFisica(PessoaFisica pf) {
+        pf.setNome(lerCampoObrigatorio(
+                "Digite seu nome completo: ",
+                "Erro: O nome nao pode ficar em branco! Tente novamente."));
+
+        pf.setAge(lerCampoObrigatorio(
+                "Digite sua data de nascimento (DD/MM/AAAA): ",
+                "Erro: A data nao pode ficar em branco!"));
+
+        String endereco = lerCampoObrigatorio(
+                "Digite seu endereco: ",
+                "Erro: O endereco nao pode ficar em branco!");
+
+        pf.setAddress(endereco);
+        pf.setEndereco(endereco);
+    }
+
+    public String lerUfAgencia() {
+        while (true) {
+            System.out.println("Digite o seu Estado (ex: MG, SP, RJ):");
+            String uf = scanner.nextLine().trim().replaceAll("[^A-Za-z]", "").toUpperCase();
+
+            if (uf.length() == 2) {
+                return uf;
+            }
+
+            System.out.println("UF invalida. Digite apenas 2 letras.");
+        }
+    }
+
+    public void cadastrarDadosPessoaJuridica(PessoaJuridica pj) {
+        pj.setNome(lerCampoObrigatorio(
+                "Nome: ",
+                "Erro: O nome nao pode ficar em branco! Tente novamente."));
+
+        pj.setRazaoSocial(lerCampoObrigatorio(
+                "Razao Social: ",
+                "Erro: A razao social nao pode ficar em branco! Tente novamente."));
     }
 
     public void validarCpf(PessoaFisica pf) {
@@ -113,6 +164,8 @@ public class CadastroService {
             }
         }
     }
+
+    
 
     public static boolean isCnpjValido(String cnpj) {
 

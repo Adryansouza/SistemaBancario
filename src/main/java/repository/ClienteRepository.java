@@ -9,11 +9,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 // Esta classe conversa diretamente com o MySQL para salvar, buscar, atualizar e deletar clientes.
 public class ClienteRepository {
 
-        public void adicionarCliente(Cliente cliente) throws SQLException {
+        public Long adicionarCliente(Cliente cliente) throws SQLException {
 
                 String sql = """
                                 INSERT INTO cliente
@@ -23,7 +24,8 @@ public class ClienteRepository {
 
                 try (
                                 Connection connection = ConnectionUtil.conectar();
-                                PreparedStatement statement = connection.prepareStatement(sql)) {
+                                PreparedStatement statement = connection.prepareStatement(sql,
+                                                Statement.RETURN_GENERATED_KEYS)) {
 
                         statement.setString(1, cliente.getTipoCliente());
                         statement.setString(2, cliente.getNome());
@@ -33,7 +35,17 @@ public class ClienteRepository {
                         statement.setString(6, cliente.getSenha());
 
                         statement.executeUpdate();
+
+                        try (ResultSet generatedKeys = statement.getGeneratedKeys()) {
+                                if (generatedKeys.next()) {
+                                        Long clienteId = generatedKeys.getLong(1);
+                                        cliente.setId(clienteId);
+                                        return clienteId;
+                                }
+                        }
                 }
+
+                throw new SQLException("Erro ao obter id do cliente cadastrado.");
         }
 
         public Cliente buscarCliente(String documento) throws SQLException {
@@ -88,6 +100,9 @@ public class ClienteRepository {
                                         clienteEncontrado.setNome(
                                                         resultSet.getString("nome"));
 
+                                        clienteEncontrado.setId(
+                                                        resultSet.getLong("id"));
+
                                         clienteEncontrado.setDocumento(
                                                         resultSet.getString("documento"));
 
@@ -99,6 +114,11 @@ public class ClienteRepository {
 
                                         clienteEncontrado.setSenha(
                                                         resultSet.getString("senha"));
+
+                                        ContasRepository contasRepository = new ContasRepository();
+                                        clienteEncontrado.setConta(
+                                                        contasRepository.buscarContaPorClienteId(
+                                                                        clienteEncontrado.getId()));
 
                                         return clienteEncontrado;
                                 }
