@@ -16,8 +16,6 @@ public class Main {
         CadastroService cadastro = new CadastroService();
         ClienteService clienteService = new ClienteService();
 
-
-
         while (true) {
 
             System.out.println("-------------------------------------------------------");
@@ -60,7 +58,8 @@ public class Main {
                         }
 
                         System.out.println("Bem-vindo, " + clienteEncontrado.getNome());
-                        abrirMenuCliente(scanner, cadastro, clienteService, clienteEncontrado.getConta(), clienteEncontrado);
+                        abrirMenuCliente(scanner, cadastro, clienteService, clienteEncontrado.getConta(),
+                                clienteEncontrado);
                     }
 
                     break;
@@ -81,8 +80,7 @@ public class Main {
                                 cadastro,
                                 clienteService,
                                 clienteCriado.getConta(),
-                                clienteCriado
-                        );
+                                clienteCriado);
                     }
 
                     break;
@@ -93,21 +91,23 @@ public class Main {
         }
     }
 
-   private static void abrirMenuCliente(
-        Scanner scanner,
-        CadastroService cadastro,
-        ClienteService clienteService,
-        ContaBancaria conta,
-        Cliente cliente) {
+    private static void abrirMenuCliente(
+            Scanner scanner,
+            CadastroService cadastro,
+            ClienteService clienteService,
+            ContaBancaria conta,
+            Cliente cliente) {
         while (true) {
-            System.out.println("Menu:");
-            System.out.println("Ola " + cliente.getNome());
-            System.out.println("1 - Consultar Saldo");
-            System.out.println("2 - Depositar");
-            System.out.println("3 - Sacar");
-            System.out.println("4 - Mostrar meu dados");
-            System.out.println("5 - Alterar cadastro");
-            System.out.println("6 - Sair");
+            System.out.println("========= MENU =========");
+            System.out.println("Olá, " + cliente.getNome());
+            System.out.println();
+            System.out.println("1 - Consultar saldo");
+            System.out.println("2 - Consultar extrato");
+            System.out.println("3 - Realizar depósito");
+            System.out.println("4 - Realizar saque");
+            System.out.println("5 - Meus dados");
+            System.out.println("6 - Alterar cadastro");
+            System.out.println("7 - Sair da conta");
 
             int opcaoUsuario = 0;
 
@@ -115,7 +115,7 @@ public class Main {
                 opcaoUsuario = scanner.nextInt();
                 scanner.nextLine();
 
-                if (opcaoUsuario < 1 || opcaoUsuario > 6) {
+                if (opcaoUsuario < 1 || opcaoUsuario > 7) {
                     System.out.println("Digite uma opcao valida");
                     continue;
                 }
@@ -131,23 +131,28 @@ public class Main {
                     break;
 
                 case 2:
-                    conta.DepositarSaldo();
+
+                    conta.consultarExtrato();
                     break;
 
                 case 3:
-                    conta.SacarSaldo();
+                    conta.DepositarSaldo();
                     break;
 
                 case 4:
-                    clienteService.mostrarDadosCliente(cliente);
+                    conta.SacarSaldo();
                     break;
 
                 case 5:
-                     cadastro.atualizarCadastro(cliente);
+                    clienteService.mostrarDadosCliente(cliente);
                     break;
-                    
+
                 case 6:
-                    return;    
+                    cadastro.atualizarCadastro(cliente);
+                    break;
+                case 7:
+                    return;
+
             }
         }
     }

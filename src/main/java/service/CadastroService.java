@@ -51,6 +51,7 @@ public class CadastroService {
                     cadastrarDadosPessoaJuridica(pj);
                     validarCnpj(pj);
                     validarTelefone(pj);
+                    validarSenha(pj);
 
                     clienteCadastrado = pj;
                     Long clienteIdPj = clienteRepository.adicionarCliente(clienteCadastrado);
@@ -112,6 +113,10 @@ public class CadastroService {
         pj.setRazaoSocial(lerCampoObrigatorio(
                 "Razao Social: ",
                 "Erro: A razao social nao pode ficar em branco! Tente novamente."));
+
+        pj.setEndereco(lerCampoObrigatorio(
+                "Digite seu endereco: ",
+                "Erro: O endereco nao pode ficar em branco!"));
     }
 
     public void validarCpf(PessoaFisica pf) {
@@ -213,7 +218,7 @@ public class CadastroService {
         }
     }
 
-    public void validarSenha(PessoaFisica pf) {
+    public void validarSenha(Cliente cliente) {
 
         boolean senhaValida = false;
 
@@ -237,7 +242,15 @@ public class CadastroService {
                 continue;
             }
 
-            pf.setSenha(senhaDigitada);
+            System.out.print("Digite a senha novamente para confirmar: ");
+            String confirmacaoSenha = scanner.nextLine().trim();
+
+            if (!senhaDigitada.equals(confirmacaoSenha)) {
+                System.out.println("Erro: As senhas nao conferem. Tente novamente.\n");
+                continue;
+            }
+
+            cliente.setSenha(senhaDigitada);
             senhaValida = true;
 
             System.out.println("Senha cadastrada com sucesso!");

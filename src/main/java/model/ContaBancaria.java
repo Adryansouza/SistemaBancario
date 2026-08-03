@@ -99,7 +99,7 @@ public class ContaBancaria {
             TransacaoRepository transacaoRepository = new TransacaoRepository();
 
             contasRepository.atualizarSaldo(this.id, this.saldo);
-            transacaoRepository.registrarTransacao(this.id,"DEPOSITO",valorDeposito,"Deposito");
+            transacaoRepository.registrarTransacao(this.id, "DEPOSITO", valorDeposito, "Deposito");
 
             System.out.println("Deposito concluido, seu saldo agora e de: " + saldo);
             System.out.println("Data e hora do deposito: " + formatarDataHora(LocalDateTime.now()));
@@ -112,7 +112,7 @@ public class ContaBancaria {
     }
 
     public void consultarSaldo() {
-    
+
         System.out.println("Seu saldo atual e de: R$ " + this.saldo);
     }
 
@@ -151,6 +151,21 @@ public class ContaBancaria {
             System.out.println("Valor invalido, digite um valor valido");
         } catch (SQLException e) {
             System.out.println("Erro ao salvar saque no banco de dados.");
+            System.out.println("Detalhes do erro: " + e.getMessage());
+        }
+    }
+
+    public void consultarExtrato() {
+        if (this.id == null) {
+            System.out.println("Conta bancaria nao encontrada.");
+            return;
+        }
+
+        try {
+            TransacaoRepository transacaoRepository = new TransacaoRepository();
+            transacaoRepository.buscarTransacoes(this.id);
+        } catch (SQLException e) {
+            System.out.println("Erro ao buscar extrato.");
             System.out.println("Detalhes do erro: " + e.getMessage());
         }
     }
